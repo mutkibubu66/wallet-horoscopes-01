@@ -62,6 +62,12 @@ def validate_horoscope(text: str) -> None:
     if "wallet" not in text:
         print("error: horoscope must be about a wallet", file=sys.stderr)
         sys.exit(1)
+    if "%" not in text:
+        # The joke turns on the gain/loss figures: a horoscope with no
+        # numbers in it is not the painfully-true wallet week we promised.
+        print("error: horoscope must name the gain and loss figures",
+              file=sys.stderr)
+        sys.exit(1)
 
 
 def main() -> None:
